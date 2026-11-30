@@ -5,7 +5,21 @@ const CartContext = createContext();
 export const CartProvider = ({children}) => {
   const [cart, setCart] = useState([]);
 
-  return <CartContext.Provider value={{cart, setCart}}>{children}</CartContext.Provider>;
+  const addToCart = product => {
+    setCart(prev => {
+      // Find if item exists in cart already
+      const existing = prev.find(item => item.id === product.id);
+      // If in cart already increase quantity
+      if (existing) {
+        return prev.map(item => (item.id === product.id ? {...item, qty: item.qty + 1} : item));
+      }
+
+      // Return state with new object(qty: 1)
+      return [...prev, {...product, qty: 1}];
+    });
+  };
+
+  return <CartContext.Provider value={{cart, addToCart}}>{children}</CartContext.Provider>;
 };
 
 export const useCart = () => {

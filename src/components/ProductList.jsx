@@ -1,5 +1,5 @@
 import ProductCard from "./ProductCard";
-import {useProducts} from "../hooks/useProducts";
+import {useProducts} from "../context/ProductContext";
 
 const ProductList = () => {
   const {products, loading, error} = useProducts();
