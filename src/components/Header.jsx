@@ -5,6 +5,7 @@ import {useCart} from "../context/CartContext";
 const Header = () => {
   const [showDropdown, setShowDropdown] = useState(false);
   const {cart, removeFromCart, clearCart} = useCart();
+
   const totalCartItems = cart.reduce((acc, item) => acc + item.qty, 0);
   const totalPrice = cart.reduce((acc, item) => acc + item.price * item.qty, 0).toFixed(2);
   return (
