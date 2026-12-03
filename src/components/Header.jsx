@@ -4,7 +4,7 @@ import {useCart} from "../context/CartContext";
 
 const Header = () => {
   const [showDropdown, setShowDropdown] = useState(false);
-  const {cart} = useCart();
+  const {cart, removeFromCart, clearCart} = useCart();
   const totalCartItems = cart.reduce((acc, item) => acc + item.qty, 0);
   const totalPrice = cart.reduce((acc, item) => acc + item.price * item.qty, 0).toFixed(2);
   return (
@@ -36,6 +36,12 @@ const Header = () => {
                             £{item.price.toFixed(2)} × {item.qty}
                           </p>
                         </div>
+                        <button
+                          className="text-sm text-red-500 hover:underline"
+                          onClick={() => removeFromCart(item.id)}
+                        >
+                          Remove
+                        </button>
                       </li>
                     ))}
                   </ul>
@@ -43,6 +49,12 @@ const Header = () => {
                     <span>Total: </span>
                     <span>£{totalPrice}</span>
                   </div>
+                  <button
+                    className="mt-3 w-full bg-red-500 text-white py-1 rounded transition hover:bg-red-600"
+                    onClick={clearCart}
+                  >
+                    Empty Basket
+                  </button>
                 </>
               )}
             </div>
